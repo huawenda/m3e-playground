@@ -16,6 +16,7 @@ val gitCommitCount: Int = runCatching {
 android {
     namespace = "io.github.huawenda.m3e.sample"
     compileSdk = 37
+    compileSdkMinor = 0
 
     defaultConfig {
         applicationId = "io.github.huawenda.m3e.sample"

@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "io.github.huawenda.m3e.components"
     compileSdk = 37
+    compileSdkMinor = 0
 
     defaultConfig {
         minSdk = 24
