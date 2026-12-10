@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.PlayArrow
@@ -16,14 +19,12 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilledTonalToggleButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,6 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import io.github.huawenda.m3e.components.M3EContentCard
+import io.github.huawenda.m3e.components.toggle.M3EToggleButtonGroup
+import io.github.huawenda.m3e.components.toggle.ToggleGroupItem
 
 /** 按钮家族：toggle button、toggle FAB、icon button 四种容器、extended / large FAB。 */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -44,22 +47,25 @@ fun ButtonsCards() {
 
     Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
         M3EContentCard(
-            title = "Toggle button",
-            description = "按下态用 pressedShape 变形，不是只换颜色",
+            title = "M3EToggleButtonGroup（库组件）",
+            description = "状态外提：selectedIds 与 onSelectionChange 由调用方持有；多选点一次加入或移出",
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ToggleButton(checked = checked, onCheckedChange = { checked = it }) {
-                    Icon(Icons.Filled.Favorite, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
-                    Text("Like")
-                }
-                FilledTonalToggleButton(checked = !checked, onCheckedChange = { checked = !it }) {
-                    Text("Tonal")
-                }
-                ToggleButton(checked = false, onCheckedChange = {}, enabled = false) {
-                    Text("Disabled")
-                }
-            }
+            var selected by remember { mutableStateOf(setOf("list")) }
+            M3EToggleButtonGroup(
+                items = listOf(
+                    ToggleGroupItem("list", "列表", Icons.Filled.List),
+                    ToggleGroupItem("grid", "网格", Icons.Filled.Home),
+                    ToggleGroupItem("map", "地图", Icons.Filled.Place),
+                ),
+                selectedIds = selected,
+                onSelectionChange = { selected = it },
+                multiSelect = true,
+            )
+            Text(
+                "选中：${selected.joinToString().ifEmpty { "（无）" }}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
 
         M3EContentCard(

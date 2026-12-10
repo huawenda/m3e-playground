@@ -34,6 +34,8 @@ dependencies {
     api(project(":m3e-core"))
     api("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.material:material-icons-core:1.7.8")
+
+    testImplementation("junit:junit:4.13.2")
 }
 
 afterEvaluate {

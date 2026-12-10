@@ -58,10 +58,11 @@
 | 步骤 | 状态 |
 |---|---|
 | 1. 结构拆分 + SectionRegistry | 已完成（2026-12-10） |
-| 2. version catalog + 显式 Compose 版本 | 待做 |
-| 3. 截图测试（Roborazzi）+ CI | CI 已加；截图测试待做 |
-| 4. 文案抽取、深浅色开关、动态取色 | 待做 |
-| 5. Navigation 3：一个组件一个详情页 | 待做 |
+| 2. 组件 API 化（toggle 组 / chip 行 / 设置行） | 已完成（2026-12-10，3 个组件 + 5 条纯函数测试） |
+| 3. version catalog + 显式 Compose 版本 | 待做 |
+| 4. 截图测试（Roborazzi）+ CI | CI 已加；截图测试待做 |
+| 5. 文案抽取、深浅色开关、动态取色 | 待做 |
+| 6. Navigation 3：一个组件一个详情页 | 待做 |
 
 ## 3.1 组件库化的取舍（Stage 1 已完成）
 
@@ -73,8 +74,7 @@
 | 主题放 `m3e-core` 并注入 `MotionScheme.expressive()` | 用普通 `MaterialTheme` 会丢掉 M3E 的 morph 动效 |
 | 坐标用 `com.github.huawenda.m3e-playground` | JitPack 的坐标由 GitHub 用户与仓库名决定，与 `namespace` 无关 |
 
-仍待做：组件 API 化（把 sections 里的交互抽成带参数的真组件）、`binary-compatibility-validator`、
-Roborazzi 截图测试、打 tag 触发 JitPack。
+仍待做：`binary-compatibility-validator`、Roborazzi 截图测试、组件覆盖更多（sheet / toolbar / 列表项）。
 
 ## 4. 与 skill 的关系
 

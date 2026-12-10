@@ -43,6 +43,31 @@ M3ETheme {
 }
 ```
 
+## 组件清单
+
+### m3e-core
+
+| API | 说明 |
+|---|---|
+| `M3ETheme` | `MaterialExpressiveTheme` + `MotionScheme.expressive()`；用普通 `MaterialTheme` 会丢掉 M3E 的 morph 动效 |
+
+### m3e-components
+
+| API | 说明 |
+|---|---|
+| `M3EContentCard(title, description, content)` | 带标题与说明的卡片，用作目录/设置页的一条 |
+| `M3ESectionHeader(title, note)` | 区块标题 + 一句口径说明 |
+| `M3ESectionGroup(title, note, content)` | 区块 = 标题 + 若干 20dp 等距卡片 |
+| `M3EToggleButtonGroup(items, selectedIds, onSelectionChange, …)` | 单选/多选 toggle 组，状态外提；支持 `multiSelect`、`allowDeselect`、`enabled` |
+| `M3EFilterChipRow(items, selectedIds, onToggle, …)` | 多选筛选条，只使用 `FilterChip` |
+| `M3ESettingRow(label, supportingText?, leading?, trailing)` | 设置行，右侧控件用 slot 传入 |
+
+三条统一约定：
+
+1. **状态外提**：组件不持有选中态，`selectedIds` 进、`onSelectionChange` 出；
+2. **`Modifier` 必传**：所有组件第一个可选参数都是 `modifier`；
+3. **文案外部化**：不内置任何中文/英文文案，label 全部由调用方给。
+
 ## 本地发布验证
 
 ```bash
