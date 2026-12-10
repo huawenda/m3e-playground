@@ -3,16 +3,25 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// 版本号来源：git 提交数（单调递增、可复现），而不是构建时刻。
+// 需要临时给本地安装一个新版本号时：./gradlew assembleDebug -PversionCode=2001
+val gitCommitCount: Int = runCatching {
+    providers.exec {
+        workingDir = rootProject.projectDir
+        commandLine("git", "rev-list", "--count", "HEAD")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim().toInt()
+}.getOrDefault(0)
+
 android {
-    namespace = "com.example.m3eplayground"
+    namespace = "io.github.huawenda.m3e.sample"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.m3eplayground"
+        applicationId = "io.github.huawenda.m3e.sample"
         minSdk = 24
         targetSdk = 37
-        // 每次构建按时间戳递增，避免 vivo 安装器判定“已安装相同版本”而弹框
-        versionCode = (System.currentTimeMillis() / 1000L).toInt()
+        versionCode = providers.gradleProperty("versionCode").orNull?.toInt() ?: (1000 + gitCommitCount)
         versionName = "1.1"
     }
 
@@ -33,10 +42,15 @@ android {
 }
 
 dependencies {
-    // M3E：material3 1.5.0 稳定线（2026-11-18），需要 compose runtime 1.12 / compileSdk 37 / AGP 9.1
+    // 示例 App 依赖本仓库的两个库模块
+    implementation(project(":m3e-core"))
+    implementation(project(":m3e-components"))
+
     implementation("androidx.compose.material3:material3:1.5.0")
     implementation("androidx.compose.ui:ui-tooling-preview:1.12.0")
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.material:material-icons-core:1.7.8")
     debugImplementation("androidx.compose.ui:ui-tooling:1.12.0")
+
+    testImplementation("junit:junit:4.13.2")
 }

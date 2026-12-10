@@ -1,6 +1,56 @@
-# M3E Playground
+# M3E Components
 
-一个最小可跑的 **Material 3 Expressive** Android 脚手架，用来验证 M3E 的组件与主题行为。
+一个可发布的 **Material 3 Expressive** 组件库，外加一个用来验证组件的示例 App。
+
+- 库坐标（JitPack，待打 tag 后生效）：`com.github.huawenda.m3e-playground:m3e-core` / `:m3e-components`
+- 包名：`io.github.huawenda.m3e.core` / `io.github.huawenda.m3e.components`
+- 示例 App：`io.github.huawenda.m3e.sample`
+
+## 模块结构
+
+```
+├── m3e-core/          主题与 token：M3ETheme、expressive 配色、MotionScheme
+├── m3e-components/    组件本体：M3EContentCard、M3ESectionHeader、M3ESectionGroup…
+├── app/               示例 App：只依赖上面两个模块，不参与发布
+└── .workbuddy/skills/ 内置的 m3e skill 副本（尺寸/口径参考，不参与编译）
+```
+
+依赖方向是单向的：`app → m3e-components → m3e-core`。
+
+## 宿主如何引用
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        maven("https://jitpack.io")
+    }
+}
+
+// 模块 build.gradle.kts
+implementation("com.github.huawenda.m3e-playground:m3e-core:1.0.0")
+implementation("com.github.huawenda.m3e-playground:m3e-components:1.0.0")
+```
+
+```kotlin
+// 用法：外层套一次 M3ETheme，内部直接用组件
+M3ETheme {
+    M3ESectionGroup(title = "Buttons", note = "尺寸 5 档") {
+        M3EContentCard(title = "Toggle button", description = "按下态变形") {
+            // 你自己的内容
+        }
+    }
+}
+```
+
+## 本地发布验证
+
+```bash
+./gradlew :m3e-core:publishToMavenLocal :m3e-components:publishToMavenLocal
+# 产物：~/.m2/repository/com/github/huawenda/m3e-core/0.1.0/*.aar
+```
+
+版本号默认 `0.1.0`，CI 或 JitPack 会注入 `VERSION_NAME`。
 
 ## 版本栈
 
@@ -26,10 +76,41 @@
 ```bash
 export ANDROID_HOME="$LOCALAPPDATA/Android/Sdk"
 ./gradlew assembleDebug          # 产物 app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest      # JVM 单元测试（注册表约束）
+./gradlew lintDebug              # 静态检查
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 已构建好的 APK 就在 `app/build/outputs/apk/debug/app-debug.apk`（13 MB），可直接拷到手机安装。
+
+> **版本号**：`versionCode` 取 git 提交数（`1000 + commit count`），不再是构建时间戳。
+> 需要临时给本地装一个更高版本号时：`./gradlew assembleDebug -PversionCode=2001`。
+> 从旧的时间戳版本号迁回时，手机上已装的 `versionCode` 会大于 `1001`，需要
+> `adb install -r -d …`（允许降级）或先卸载，否则会报 `INSTALL_FAILED_VERSION_DOWNGRADE`。
+
+## 目录结构
+
+```
+app/src/main/java/com/example/m3eplayground/
+├── MainActivity.kt              enableEdgeToEdge + setContent
+├── theme/Theme.kt               MaterialExpressiveTheme + MotionScheme.expressive()
+└── ui/
+    ├── PlaygroundApp.kt         壳：宽度断点、导航栏、LazyColumn 入口
+    ├── common/DemoCard.kt       SectionHeader / DemoCard / SectionGroup
+    ├── registry/SectionRegistry.kt  区块注册表（新增组件只改这里）
+    └── sections/                一个区块一个文件，只产出卡片
+        ├── CoreShowcaseCards.kt   按钮组、分离按钮、形状刻度、加载
+        ├── ButtonsCards.kt        toggle、icon button、FAB
+        ├── InputCards.kt          chips、开关、滑块、文本框
+        ├── SearchCards.kt         SearchBar
+        ├── ProgressCards.kt       loading / wavy
+        ├── ListsCards.kt          divider、badge、列表项
+        ├── OverlaysCards.kt       FAB 菜单、对话框、下拉、Snackbar
+        └── NavigationCards.kt     Tabs、app bar、tooltip、toolbar
+```
+
+新增一个演示区块只需两步：在 `sections/` 写一个 `XxxCards()`，在 `SectionRegistry` 加一条
+`SectionSpec(key, title, note) { XxxCards() }`。`PlaygroundApp` 不用动。
 
 ## 界面里有什么
 
@@ -47,7 +128,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | 区块 | 组件 |
 |---|---|
 | Buttons & toggles | `ToggleButton`、`FilledTonalToggleButton`、`ToggleFloatingActionButton`（尺寸/圆角/颜色连续 morph） |
-| Input | `AssistChip`、`FilterChip`、`InputChip`、`SuggestionChip`、`Switch`、`Checkbox`、`RadioButton`、`Slider`、`OutlinedTextField` |
+| Input | `FilterChip`、`InputChip`（Assist/Suggestion 已停推 → XS 按钮）、`Switch`、`Checkbox`、`RadioButton`、`Slider`、`OutlinedTextField` |
 | Progress | `ContainedLoadingIndicator(progress = { … })`、`LinearWavyProgressIndicator`、`CircularWavyProgressIndicator` |
 | Containers | `HorizontalDivider`、`Badge`（数字 / 圆点） |
 | Menus & dialogs | `FloatingActionButtonMenu` + `FloatingActionButtonMenuItem`、`AlertDialog`、`DropdownMenu`、`Snackbar` |

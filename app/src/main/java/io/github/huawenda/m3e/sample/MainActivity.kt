@@ -1,4 +1,4 @@
-package com.example.m3eplayground
+package io.github.huawenda.m3e.sample
 
 import android.graphics.Color
 import android.os.Bundle
@@ -6,8 +6,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.m3eplayground.theme.AppTheme
-import com.example.m3eplayground.ui.PlaygroundApp
+import io.github.huawenda.m3e.core.theme.M3ETheme
+import io.github.huawenda.m3e.sample.ui.PlaygroundApp
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         setContent {
-            AppTheme {
+            M3ETheme {
                 PlaygroundApp()
             }
         }

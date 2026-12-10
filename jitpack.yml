@@ -1,0 +1,6 @@
+jdk:
+  - openjdk17
+
+# JitPack 默认会跑 build；这里显式只发布两个库模块，跳过示例 App
+install:
+  - ./gradlew :m3e-core:publishToMavenLocal :m3e-components:publishToMavenLocal -x test --no-daemon

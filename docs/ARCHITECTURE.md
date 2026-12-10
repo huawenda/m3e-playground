@@ -4,18 +4,22 @@
 > 结论先行：**作为「M3E 组件演示场」是合格的，作为「长期维护的项目」还不够**——
 > 主要缺三样：可扩展的目录结构、可回归的测试/CI、可升级的依赖与版本管理。
 
-## 1. 现状
+## 1. 现状（2026-12-10 组件库化后）
 
 | 项 | 值 |
 |---|---|
-| 模块 | 单模块 `:app`，无 `core` / `feature` 拆分 |
-| 源码 | 6 个 Kotlin 文件，1,150 行 |
+| 模块 | `:m3e-core`（主题/token）、`:m3e-components`（组件）、`:app`（示例） |
+| 依赖方向 | `app → m3e-components → m3e-core`，单向无环 |
+| 包名 | `io.github.huawenda.m3e.core` / `.components` / `.sample` |
+| Maven 坐标 | `com.github.huawenda.m3e-playground:m3e-core` / `:m3e-components`（JitPack） |
+| 源码 | 库 2 个文件 + 示例 12 个文件，约 1,150 行 |
+| 结构 | 示例 `ui` 分四层：壳 / registry / sections（common 已下沉到库） |
 | 分层 | `MainActivity` → `PlaygroundApp`（自适应壳）→ 5 个 `*Section()` + `GalleryScreen` 的内联卡片 |
-| 状态 | 全部 `remember { mutableStateOf }`，无 `ViewModel`、无 `UiState` |
+| 状态 | 全部 `remember { mutableStateOf }`，无 `ViewModel`（演示项目刻意不引入状态容器） |
 | 文案 | 72 处中文硬编码在 Kotlin 里，无 `strings.xml` 抽取 |
 | 依赖 | 4 个直接依赖，无 version catalog，无 BOM |
-| 测试 | 无 `test/`、无 `androidTest/` |
-| CI | 无 |
+| 测试 | `app/src/test` 有 JVM 单元测试（注册表约束 4 条） |
+| CI | `.github/workflows/android.yml`：assembleDebug + testDebugUnitTest + lintDebug |
 | 构建 | AGP 9.1 / Gradle 9.3.1 / Kotlin 2.2.0（AGP 内置）/ compileSdk 37 |
 | 体积 | debug APK 约 12.7 MB |
 
@@ -25,18 +29,18 @@
 
 | # | 问题 | 具体表现 | 建议 |
 |---|---|---|---|
-| 1 | `versionCode` 用时间戳 | `(System.currentTimeMillis() / 1000L).toInt()`：每次构建都变，语义是「安装器不弹同版本框」，不是版本管理；且 2038 年后超 `Int` 上限 | 改为 `versionCode = git 提交数` 或 `+1` 的构建计数器，把「避免弹框」交给开发机设置而不是业务字段 |
-| 2 | 零测试 | 组件渲染、主题切换、自适应断点都无回归手段 | 先上 `Paparazzi`/`Roborazzi` 截图测试（Compose 最适合），再补 1~2 个 UI 断言 |
-| 3 | 无 CI | 每次靠本机 `assembleDebug` 验证 | GitHub Actions：`assembleDebug` + `lint` 两个 job，PR 必须绿 |
+| 1 | ~~versionCode 用时间戳~~ **已修** | 改为 `1000 + git 提交数`，支持 `-PversionCode` 覆盖 | 迁移时版本号变小，需 `adb install -r -d` 或先卸载 |
+| 2 | ~~零测试~~ **部分已修** | 已加 JVM 单元测试（注册表唯一性 / 命名 / 首项）；渲染层仍无回归 | 下一步上 Roborazzi 截图测试 |
+| 3 | ~~无 CI~~ **已加** | `.github/workflows/android.yml` | 首次 push 后确认 runner 是否自带 platform 37；工作流里已显式 `sdkmanager --install` |
 
 ### P1 —— 会让代码越写越乱
 
 | # | 问题 | 具体表现 | 建议 |
 |---|---|---|---|
 | 4 | 版本号散落在 build 脚本 | AGP / Kotlin / Compose 版本写死在两个 `build.gradle.kts` | 引入 `gradle/libs.versions.toml`（version catalog），升级只改一处 |
-| 5 | 目录按「叙事顺序」而非「职责」划分 | `ui/` 下 `Playground.kt` 既放壳又放 4 个卡片，`Components.kt` 里 4 个 Section + 私有辅助 | 拆成 `ui/shell/`（自适应壳、底部导航）、`ui/section/`（一个 Section 一文件）、`ui/common/`（`DemoCard` 等复用件） |
-| 6 | 卡片靠手写 `item { XSection() }` 串联 | 加 20 个组件就要改 `GalleryScreen` | 建一个 `SectionRegistry`（`data class SectionSpec(title, note, content)` 列表），`LazyColumn` 遍历注册表；后续可接导航 |
-| 7 | 文案硬编码 | 72 处中文字面量，国际化与文案校对都费劲 | 抽到 `res/values/strings.xml`，Kotlin 里用 `stringResource` |
+| 5 | ~~目录按叙事顺序划分~~ **已修** | 拆为壳 / common / registry / sections 四层 | — |
+| 6 | ~~手写 item 串联~~ **已修** | `SectionRegistry.sections` 驱动 LazyColumn，新增区块不改壳 | — |
+| 7 | 文案硬编码 | 仍有约 70 处中文字面量（含注册表里的标题与说明） | 抽到 `res/values/strings.xml`，Kotlin 里用 `stringResource` |
 | 8 | 无状态提升 | 计数、开关状态散在各 Section 内 | 演示项目可接受；若要加「重置演示状态」「深浅色切换」等全局操作，就需要 `ViewModel` + `UiState` |
 
 ### P2 —— 打磨项
@@ -49,13 +53,28 @@
 | 12 | 依赖靠传递解析 | 显式声明 Compose 版本或引入 BOM，避免升级时版本错配 |
 | 13 | 未忽略 `.workbuddy/cache` 类临时物 | 当前 `.gitignore` 只忽略构建产物；skill 副本要提交，其余 `.workbuddy` 内容需甄别 |
 
-## 3. 建议的演进顺序
+## 3. 演进进度
 
-1. **结构先行**（不动功能）：拆 `ui/shell`、`ui/section`、`ui/common`，引入 `SectionRegistry`；
-2. **可升级**：version catalog + 显式 Compose 版本；
-3. **可回归**：截图测试 + GitHub Actions；
-4. **可用**：文案抽取、深浅色开关、动态取色；
-5. **可扩展**：Navigation 3，一个组件一个详情页（替代当前「一条长列表」）。
+| 步骤 | 状态 |
+|---|---|
+| 1. 结构拆分 + SectionRegistry | 已完成（2026-12-10） |
+| 2. version catalog + 显式 Compose 版本 | 待做 |
+| 3. 截图测试（Roborazzi）+ CI | CI 已加；截图测试待做 |
+| 4. 文案抽取、深浅色开关、动态取色 | 待做 |
+| 5. Navigation 3：一个组件一个详情页 | 待做 |
+
+## 3.1 组件库化的取舍（Stage 1 已完成）
+
+| 决定 | 理由 |
+|---|---|
+| 库用 `api(...)` 依赖 Compose | 宿主的 `@Composable` 会直接接触 `Modifier`、`Color` 等类型，用 `implementation` 会让宿主编译失败 |
+| 不复用 `:app` 里的 sections | `sections/*` 是演示（固定文案、固定状态），不属于库的 API 面 |
+| 库导出 `M3EContentCard` / `M3ESectionHeader` / `M3ESectionGroup` | 它们本身就是「目录式布局」的通用件，宿主可复用 |
+| 主题放 `m3e-core` 并注入 `MotionScheme.expressive()` | 用普通 `MaterialTheme` 会丢掉 M3E 的 morph 动效 |
+| 坐标用 `com.github.huawenda.m3e-playground` | JitPack 的坐标由 GitHub 用户与仓库名决定，与 `namespace` 无关 |
+
+仍待做：组件 API 化（把 sections 里的交互抽成带参数的真组件）、`binary-compatibility-validator`、
+Roborazzi 截图测试、打 tag 触发 JitPack。
 
 ## 4. 与 skill 的关系
 
