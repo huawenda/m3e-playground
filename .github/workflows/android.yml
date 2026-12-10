@@ -34,13 +34,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      # material3 1.5.0 依赖 compose runtime 1.12，要求编译到 API 37；
-      # runner 预装的 SDK 通常落后，这里显式安装（失败就让 job 红，不静默跳过）。
+      # runner 镜像自带 Android SDK（ANDROID_HOME 已设置）。
+      # 不再使用 android-actions/setup-android@v3：它内置的 sdkmanager 在本镜像上会以退出码 1 结束。
       - name: Install Android platform 37
-        run: sdkmanager --install "platforms;android-37.0"
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-37.0"
+          ls "${ANDROID_HOME}/platforms"
 
       - name: Build debug APK
         run: ./gradlew --no-daemon assembleDebug
@@ -97,11 +99,12 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform 37
-        run: sdkmanager --install "platforms;android-37.0"
+        run: |
+          SDKMANAGER="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKMANAGER" ] || SDKMANAGER="$(command -v sdkmanager)"
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-37.0"
 
       # JitPack 是「按需构建」：第一次请求某个 tag 时要等它排队 + 编译（约 1~2 分钟）。
       # 这里先轮询产物是否就绪，最多等 10 分钟，再交给 Gradle 解析。
