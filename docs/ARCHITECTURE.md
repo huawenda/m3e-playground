@@ -60,9 +60,10 @@
 | 1. 结构拆分 + SectionRegistry | 已完成（2026-12-10） |
 | 2. 组件 API 化（toggle 组 / chip 行 / 设置行） | 已完成（2026-12-10，3 个组件 + 5 条纯函数测试） |
 | 3. version catalog + 显式 Compose 版本 | 待做 |
-| 4. 截图测试（Roborazzi）+ CI | CI 已加；截图测试待做 |
-| 5. 文案抽取、深浅色开关、动态取色 | 待做 |
-| 6. Navigation 3：一个组件一个详情页 | 待做 |
+| 4. 消费方验证（consumer-check）+ CI | 已完成（2026-12-10）：独立工程只依赖 JitPack 产物，tag 触发 |
+| 5. 截图测试（Roborazzi） | 待做 |
+| 6. 文案抽取、深浅色开关、动态取色 | 待做 |
+| 7. Navigation 3：一个组件一个详情页 | 待做 |
 
 ## 3.1 组件库化的取舍（Stage 1 已完成）
 

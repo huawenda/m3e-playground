@@ -68,6 +68,27 @@ M3ETheme {
 2. **`Modifier` 必传**：所有组件第一个可选参数都是 `modifier`；
 3. **文案外部化**：不内置任何中文/英文文案，label 全部由调用方给。
 
+## 消费方验证（consumer-check）
+
+`tools/consumer-check` 是一个**独立 Gradle 工程**，只依赖 JitPack 上的已发布坐标，
+不引用本仓库源码。它能编过，就说明外部使用者也能用。
+
+```bash
+# 验证某个已发布版本
+./gradlew -p tools/consumer-check -Pm3eVersion=v0.2.0 assembleDebug
+
+# 验证本地刚发的版本（先 publishToMavenLocal 则需把仓库换成 mavenLocal）
+```
+
+CI 里对应 `consumer` job：
+
+- 触发条件：推送 `v*` tag，或手动 `workflow_dispatch` 指定版本
+- 先轮询 `m3e-core-<version>.pom` 是否 200（JitPack 是按需构建，首次要等 1~2 分钟，最多等 10 分钟）
+- 再 `--refresh-dependencies` 编译，确保没有命中旧缓存
+
+这个 job 能拦住三类问题：漏发某个模块的 AAR、`sources` 缺失、把 Compose 依赖错写成
+`implementation`（会让宿主编译失败）。
+
 ## 本地发布验证
 
 ```bash
