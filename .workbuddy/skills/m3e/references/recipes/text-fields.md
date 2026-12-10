@@ -3,6 +3,10 @@
 > 基线 **2026-11-10** / `material3` 1.5.0-rc01
 > 数值来源：`FilledTextFieldTokens.kt`、`OutlinedTextFieldTokens.kt`
 > 设计意图：官方站点对应页面（已融合进本文件）
+>
+> ⚠️ **2026-12-11 复核（官方页 2026-06 更新）**：设计规范已分叉成两套样式。
+> 下面第 1 节的 token 是 **baseline 样式**，Compose 默认走的也是它；
+> 官方另有一套 **expressive 样式**（见 §0.1），需显式启用。
 
 ## 0. 变体全集
 
@@ -12,6 +16,45 @@
 | Outlined | `OutlinedTextField` | ✅ | 全圆角 + 四周描边 |
 | 密码 | `SecureTextField` / `OutlinedSecureTextField` | ✅ | 自带可见性切换 |
 | 滚动选择 | `ScrollField` | ✅ | 滚轮式选择器，M3E 新增 |
+
+### 0.1 Expressive 样式（opt-in，非默认）
+
+官方 `components/text-fields/overview`（2026-06 更新）原文：
+
+> The expressive update changed the color, layout, and shape of filled and outlined text fields,
+> and **removed the active indicator**.
+
+| 项 | baseline（默认） | expressive |
+| --- | --- | --- |
+| 形状 | Filled 仅顶部 4dp；Outlined 全 4dp | **全圆角**（fully-round，不再是方形） |
+| Active indicator | 有（1dp / 聚焦 2dp） | **移除** |
+| Label 颜色 | `primary` | **`onSurfaceVariant`** |
+| Filled 容器色 | `surfaceContainer` 之上的 container 色 | **`surfaceContainer`** |
+| Outlined label 位置 | 骑在描边上 | 与 filled 对齐 |
+
+Compose 1.5.0 的启用方式（`compose-api-full.md` 记录）：
+
+```kotlin
+TextField(
+    value = v,
+    onValueChange = {},
+    shape = TextFieldDefaults.roundedShape,          // 全圆角
+    colors = TextFieldDefaults.tonalColors(),        // expressive 配色
+)
+
+OutlinedTextField(
+    value = v,
+    onValueChange = {},
+    shape = OutlinedTextFieldDefaults.roundedShape,
+    colors = OutlinedTextFieldDefaults.tonalColors(),
+)
+```
+
+⚠️ 未验证项：`roundedShape` 是否同时移除 active indicator 尚未实测。若项目需要「无指示器 + 全圆角」，
+先在真机确认；不确定时按 baseline 写，别凭推断。
+
+> 结论：**默认写 baseline 是安全的**（Compose 默认就是它）；要用 expressive 必须显式传
+> `roundedShape` + `tonalColors()`，且两套样式不要在同一表单里混用。
 | 搜索 | `SearchBar` / `AppBarWithSearch` | ✅ | 见 §5.5 |
 
 **两套 API 并存**（这是最容易写错的地方）：
@@ -37,7 +80,8 @@ M3E 起 `DateInput` / `TimeInput` 已经迁到 state-based 的 text-field API。
 | `InputFont` / `LabelFont` | `bodyLarge` | `bodyLarge` |
 | `SupportingFont` | `bodySmall` | `bodySmall` |
 
-**圆角只有 4dp** —— 输入框不是按钮，不要套 12/16dp 圆角，更不要套 pill。
+**baseline 圆角只有 4dp** —— 输入框不是按钮，不要套 12/16dp 圆角。
+expressive 样式是全圆角（见 §0.1），但那是显式 opt-in 的另一套，不能拿来给 baseline 圆角加码。
 
 ## 2. 形状
 
@@ -57,7 +101,7 @@ M3E 起 `DateInput` / `TimeInput` 已经迁到 state-based 的 text-field API。
 | Supporting text | `onSurfaceVariant` | `onSurfaceVariant` |
 | 错误态 | `error` | `error` |
 
-## 4. 状态
+## 4. 状态（baseline；expressive 无 active indicator）
 
 | 状态 | 表现 |
 | --- | --- |

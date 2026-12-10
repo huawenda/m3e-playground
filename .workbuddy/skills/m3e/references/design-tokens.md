@@ -222,6 +222,14 @@ Access via `MaterialTheme.shapes.medium`, etc.
 
 ## 4. Motion System
 
+> ⚠️ **easing & duration 系统已不再维护**（官方 `motion-easing-and-duration`，2026-12-09 复核）：
+> “components and motion now use the motion physics system, which uses springs. Products should
+> migrate to the new system. The easing and duration system is still used for transitions … but is
+> **no longer maintained**.”
+>
+> 落地含义：新代码用 `MotionScheme`（见 §4.3）驱动组件动效；只有页面转场等场景仍可继续用
+> easing + duration，且不要再指望它继续演进。
+
 ### 4.1 M3 Baseline: Easing & Duration
 
 #### Easing Curves

@@ -188,6 +188,9 @@ Supporting types: `FloatingToolbarScrollBehavior`, `FloatingToolbarState`,
 - Legacy: `SearchBar`, `DockedSearchBar` (M3); `SearchBarScrollBehavior`, `SearchBarColors`
 - `rememberSearchBarWithGapState` (renamed from `rememberWithGapSearchBarState` in alpha18)
 
+> **命名**：官方已把 “search bar” 与 “search view” 统一称为 **search**
+> （`components/search/overview`，2026-12-10 复核），讨论时不必再分两个名字。
+>
 > **样式只剩 contained**：官方的样式表里 `Divided` 标为
 > “Not recommended. Use contained.”（`components/search/overview`，快照 2026-12-08），
 > 也就是 1.5.0 线上的 search 容器默认就是 contained，不要再叠加 divided 的分隔线视觉。
