@@ -1,6 +1,17 @@
 jdk:
   - openjdk17
 
-# JitPack 默认会跑 build；这里显式只发布两个库模块，跳过示例 App
+# JitPack 的 SDK 镜像只提供 platforms;android-37.0（source.properties 里 ApiLevel=37.0），
+# 而 AGP 可能按 android-37 去找目录。这里补一个目录别名，双保险。
 install:
-  - ./gradlew :m3e-core:publishToMavenLocal :m3e-components:publishToMavenLocal -x test --no-daemon
+  - |
+    set -e
+    SDK="${ANDROID_HOME:-$HOME/.android}"
+    echo "SDK root: $SDK"
+    ls "$SDK/platforms" || true
+    if [ -d "$SDK/platforms/android-37.0" ] && [ ! -d "$SDK/platforms/android-37" ]; then
+      cp -r "$SDK/platforms/android-37.0" "$SDK/platforms/android-37"
+      sed -i 's/AndroidVersion.ApiLevel=37.0/AndroidVersion.ApiLevel=37/' "$SDK/platforms/android-37/source.properties"
+      echo "created android-37 alias"
+    fi
+    ./gradlew :m3e-core:publishToMavenLocal :m3e-components:publishToMavenLocal -x test --no-daemon
