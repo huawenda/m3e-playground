@@ -1,0 +1,872 @@
+{
+ "snapshot": "latest",
+ "base": "https://m3.material.io/_dsm/content/m3/latest",
+ "pages": 108,
+ "failed": 0,
+ "items": [
+  {
+   "slug": "project-home-page",
+   "title": "M3 Carbon – m3.material.io",
+   "sections": 1,
+   "chars": 2673,
+   "updated": "2026-11-23T18:47:36.988Z",
+   "uuid": "74208b9d-9428-400f-ae72-c47983a12432"
+  },
+  {
+   "slug": "customizing-material",
+   "title": "Customizing Material",
+   "sections": 1,
+   "chars": 5851,
+   "updated": "2026-07-17T04:59:31.042Z",
+   "uuid": "d82ab2cd-75e3-4cd0-8117-ff5ccbc8de85"
+  },
+  {
+   "slug": "design-tokens",
+   "title": "Design tokens",
+   "sections": 2,
+   "chars": 16998,
+   "updated": "2026-07-17T05:01:46.434Z",
+   "uuid": "abae98fd-d828-44f8-bb66-9ee8746f6073"
+  },
+  {
+   "slug": "interaction-states",
+   "title": "States",
+   "sections": 3,
+   "chars": 17808,
+   "updated": "2026-07-17T05:30:22.307Z",
+   "uuid": "b3339b30-4a6d-49b6-9a8b-8e581b2b1204"
+  },
+  {
+   "slug": "navigation-bar",
+   "title": "Navigation bar",
+   "sections": 5,
+   "chars": 26817,
+   "updated": "2026-11-23T18:48:00.765Z",
+   "uuid": "9e4cdffa-f7fd-425f-9915-867aafbcc7d6"
+  },
+  {
+   "slug": "cards",
+   "title": "Cards",
+   "sections": 4,
+   "chars": 23937,
+   "updated": "2026-07-24T06:14:10.548Z",
+   "uuid": "1a23fbe7-0474-444c-abfb-717bb148d3a8"
+  },
+  {
+   "slug": "typography",
+   "title": "Typography",
+   "sections": 5,
+   "chars": 34529,
+   "updated": "2026-11-23T18:47:37.354Z",
+   "uuid": "f6a1d89a-1bbf-46d1-a177-f13b074897a5"
+  },
+  {
+   "slug": "navigation-rail",
+   "title": "Navigation rail",
+   "sections": 5,
+   "chars": 30794,
+   "updated": "2026-07-24T07:30:37.949Z",
+   "uuid": "98fe42bd-9bb1-4307-9e92-e61e57c3e9da"
+  },
+  {
+   "slug": "all-buttons",
+   "title": "All buttons",
+   "sections": 1,
+   "chars": 4529,
+   "updated": "2026-11-17T21:54:51.375Z",
+   "uuid": "276f1bd7-d048-49fd-8483-f267f2ece13d"
+  },
+  {
+   "slug": "common-buttons",
+   "title": "Buttons",
+   "sections": 4,
+   "chars": 24853,
+   "updated": "2026-12-08T15:45:33.679Z",
+   "uuid": "e31df68a-59d4-41dc-8743-8c48b476d4f8"
+  },
+  {
+   "slug": "fab",
+   "title": "FABs",
+   "sections": 4,
+   "chars": 16985,
+   "updated": "2026-12-02T22:40:17.328Z",
+   "uuid": "1e52f150-575c-45fa-8f5f-75868c5ab068"
+  },
+  {
+   "slug": "extended-fab",
+   "title": "Extended FABs",
+   "sections": 4,
+   "chars": 18631,
+   "updated": "2026-07-27T13:55:35.429Z",
+   "uuid": "94487cf5-eb79-43b1-b6b1-470512cfcc88"
+  },
+  {
+   "slug": "menus",
+   "title": "Menus",
+   "sections": 4,
+   "chars": 22207,
+   "updated": "2026-11-23T18:47:44.545Z",
+   "uuid": "24b60c3f-1ec7-48df-b175-0d8e011a8106"
+  },
+  {
+   "slug": "dialogs",
+   "title": "Dialogs",
+   "sections": 5,
+   "chars": 26610,
+   "updated": "2026-07-28T07:11:33.307Z",
+   "uuid": "79c01ab5-d09a-4f6c-9aca-f76d310583bc"
+  },
+  {
+   "slug": "chips",
+   "title": "Chips",
+   "sections": 4,
+   "chars": 28551,
+   "updated": "2026-12-08T07:00:14.685Z",
+   "uuid": "592d28d0-0c82-4642-a203-556b1e0581b0"
+  },
+  {
+   "slug": "app-bars",
+   "title": "App bars",
+   "sections": 5,
+   "chars": 30478,
+   "updated": "2026-07-24T06:22:06.561Z",
+   "uuid": "4135ef28-314c-44dc-b829-6e94a36b69f2"
+  },
+  {
+   "slug": "navigation-drawer",
+   "title": "Navigation drawer",
+   "sections": 4,
+   "chars": 21098,
+   "updated": "2026-11-23T18:47:51.239Z",
+   "uuid": "d2a1a290-0db4-4622-8a4b-bd11b6a4ec8d"
+  },
+  {
+   "slug": "material-a-z",
+   "title": "Material A-Z",
+   "sections": 1,
+   "chars": 12244,
+   "updated": "2026-09-28T10:25:36.597Z",
+   "uuid": "e168c820-1e32-47af-8b0f-8960299aff3c"
+  },
+  {
+   "slug": "shape",
+   "title": "Shape",
+   "sections": 3,
+   "chars": 11934,
+   "updated": "2026-07-17T05:28:54.725Z",
+   "uuid": "5e04e8f6-7da6-475e-a1b0-3818021c0cea"
+  },
+  {
+   "slug": "text-fields",
+   "title": "Text fields",
+   "sections": 4,
+   "chars": 22236,
+   "updated": "2026-12-09T22:04:36.295Z",
+   "uuid": "8741ef66-1a80-4b39-adb1-66bea5e6992f"
+  },
+  {
+   "slug": "icon-buttons",
+   "title": "Icon buttons",
+   "sections": 4,
+   "chars": 17201,
+   "updated": "2026-07-17T07:05:22.141Z",
+   "uuid": "71391cd0-92f8-4a8e-a625-828f5413a221"
+  },
+  {
+   "slug": "switch",
+   "title": "Switch",
+   "sections": 4,
+   "chars": 12430,
+   "updated": "2026-07-17T07:03:01.922Z",
+   "uuid": "a4ad43f1-5c39-44b2-ae15-a7110bdf4fa6"
+  },
+  {
+   "slug": "segmented-buttons",
+   "title": "Segmented buttons",
+   "sections": 4,
+   "chars": 14119,
+   "updated": "2026-09-16T18:18:17.328Z",
+   "uuid": "409b50be-403a-4846-932c-706a9b2137dd"
+  },
+  {
+   "slug": "checkbox",
+   "title": "Checkbox",
+   "sections": 4,
+   "chars": 8551,
+   "updated": "2026-08-12T09:53:04.800Z",
+   "uuid": "c0332583-8417-4b80-a0a1-e283781d31c6"
+  },
+  {
+   "slug": "canonical-examples",
+   "title": "Canonical layout examples",
+   "sections": 4,
+   "chars": 13468,
+   "updated": "2026-07-17T04:57:39.159Z",
+   "uuid": "23b84814-755b-469b-83a9-771fe027b0c0"
+  },
+  {
+   "slug": "accessibility",
+   "title": "Accessible design",
+   "sections": 1,
+   "chars": 218,
+   "updated": "2026-07-17T04:53:44.927Z",
+   "uuid": "1af1b3fd-161c-4193-8289-202aa88599b4"
+  },
+  {
+   "slug": "icons",
+   "title": "Icons",
+   "sections": 3,
+   "chars": 25021,
+   "updated": "2026-07-17T05:07:23.551Z",
+   "uuid": "17aed561-a58a-44d4-852e-1e5be253a641"
+  },
+  {
+   "slug": "divider",
+   "title": "Divider",
+   "sections": 4,
+   "chars": 6204,
+   "updated": "2026-12-03T16:26:22.241Z",
+   "uuid": "843ffaa9-e73e-45a7-bff7-f198cac0a7c8"
+  },
+  {
+   "slug": "progress-indicators",
+   "title": "Progress indicators",
+   "sections": 4,
+   "chars": 15513,
+   "updated": "2026-07-29T13:37:52.778Z",
+   "uuid": "9a92bb46-ccc8-4752-a144-b770d47fe1dd"
+  },
+  {
+   "slug": "radio-button",
+   "title": "Radio button",
+   "sections": 4,
+   "chars": 10057,
+   "updated": "2026-11-23T18:47:48.630Z",
+   "uuid": "091d4b7c-1ab2-4050-963a-4e2558ee5d08"
+  },
+  {
+   "slug": "bottom-sheets",
+   "title": "Bottom sheets",
+   "sections": 4,
+   "chars": 13490,
+   "updated": "2026-12-03T19:34:05.299Z",
+   "uuid": "aa6f9af2-d539-4b22-9af5-838e7cfc4a85"
+  },
+  {
+   "slug": "snackbar",
+   "title": "Snackbar",
+   "sections": 4,
+   "chars": 17530,
+   "updated": "2026-11-23T18:47:54.435Z",
+   "uuid": "26cf2750-80f7-43f8-a155-834aa01276df"
+  },
+  {
+   "slug": "sliders",
+   "title": "Sliders",
+   "sections": 4,
+   "chars": 17811,
+   "updated": "2026-07-17T07:13:18.037Z",
+   "uuid": "4d160e88-c954-4614-8d11-4ec3ed399c92"
+  },
+  {
+   "slug": "badges",
+   "title": "Badges",
+   "sections": 4,
+   "chars": 10284,
+   "updated": "2026-07-17T06:58:42.753Z",
+   "uuid": "e18a73ff-b00d-46e7-af20-ab9dd24bf579"
+  },
+  {
+   "slug": "motion",
+   "title": "Motion",
+   "sections": 1,
+   "chars": 168,
+   "updated": "2025-09-26T15:14:15.003Z",
+   "uuid": "f1b7c2ec-3f5f-4a60-855e-84618bbb419f"
+  },
+  {
+   "slug": "motion-overview",
+   "title": "Motion physics system",
+   "sections": 2,
+   "chars": 9832,
+   "updated": "2026-07-17T05:25:55.367Z",
+   "uuid": "ccf2c3e9-82b5-4c4a-9570-b0d08d95c0c1"
+  },
+  {
+   "slug": "motion-easing-and-duration",
+   "title": "Easing and duration",
+   "sections": 2,
+   "chars": 10631,
+   "updated": "2026-12-09T15:59:20.260Z",
+   "uuid": "1d658c3f-ba19-48be-9b71-872c72c7166e"
+  },
+  {
+   "slug": "motion-transitions",
+   "title": "Transitions",
+   "sections": 2,
+   "chars": 20721,
+   "updated": "2026-07-17T05:34:42.925Z",
+   "uuid": "2b9bdc79-df8e-4ad2-bdca-e0a3f083cd33"
+  },
+  {
+   "slug": "lists",
+   "title": "Lists",
+   "sections": 4,
+   "chars": 35240,
+   "updated": "2026-12-08T13:06:26.595Z",
+   "uuid": "6d4033c2-f92c-4c43-b585-b3bce8468d48"
+  },
+  {
+   "slug": "tabs",
+   "title": "Tabs",
+   "sections": 4,
+   "chars": 16863,
+   "updated": "2026-12-02T21:36:23.109Z",
+   "uuid": "f37f47ba-8e67-4f1e-98a3-3bea94879e52"
+  },
+  {
+   "slug": "time-pickers",
+   "title": "Time pickers",
+   "sections": 4,
+   "chars": 25658,
+   "updated": "2026-11-23T18:47:41.448Z",
+   "uuid": "ec8e6da4-b726-403d-bab7-3fb660b6ef86"
+  },
+  {
+   "slug": "side-sheets",
+   "title": "Side sheets",
+   "sections": 4,
+   "chars": 11163,
+   "updated": "2026-07-28T07:57:48.089Z",
+   "uuid": "040dabe3-ed0f-4759-824d-812224e78af3"
+  },
+  {
+   "slug": "elevation",
+   "title": "Elevation",
+   "sections": 3,
+   "chars": 9569,
+   "updated": "2026-12-01T21:08:10.231Z",
+   "uuid": "38354be9-206b-4988-96a8-0f2a88074511"
+  },
+  {
+   "slug": "date-pickers",
+   "title": "Date pickers",
+   "sections": 4,
+   "chars": 22138,
+   "updated": "2026-10-22T09:43:17.605Z",
+   "uuid": "523144a0-9184-44bd-93f0-5b4c7355f421"
+  },
+  {
+   "slug": "search",
+   "title": "Search",
+   "sections": 4,
+   "chars": 22182,
+   "updated": "2026-12-10T15:58:42.860Z",
+   "uuid": "22081e54-b56a-47b2-b137-9ba82953f05e"
+  },
+  {
+   "slug": "layout",
+   "title": "Layout",
+   "sections": 1,
+   "chars": 167,
+   "updated": "2025-09-26T15:14:15.003Z",
+   "uuid": "48f89600-d7a1-40f7-808d-4e8d7b1e6744"
+  },
+  {
+   "slug": "layout-overview",
+   "title": "Layout overview",
+   "sections": 7,
+   "chars": 40886,
+   "updated": "2026-08-18T21:59:38.343Z",
+   "uuid": "a12b2de7-b2c4-4a79-8503-d3b1e8d4d601"
+  },
+  {
+   "slug": "breakpoints",
+   "title": "Breakpoints",
+   "sections": 5,
+   "chars": 21929,
+   "updated": "2026-11-23T18:47:59.436Z",
+   "uuid": "16281dc1-7630-4e78-abaf-c9bc8be69663"
+  },
+  {
+   "slug": "interaction",
+   "title": "Interaction",
+   "sections": 1,
+   "chars": 159,
+   "updated": "2025-09-26T15:14:15.003Z",
+   "uuid": "67f6628e-2f27-4c90-b5d8-777060645775"
+  },
+  {
+   "slug": "selection",
+   "title": "Selection",
+   "sections": 1,
+   "chars": 3418,
+   "updated": "2026-11-30T22:16:55.879Z",
+   "uuid": "0dfa5930-0695-4d99-a58a-2a7705c79d66"
+  },
+  {
+   "slug": "gestures",
+   "title": "Gestures",
+   "sections": 1,
+   "chars": 3139,
+   "updated": "2026-07-17T05:06:24.826Z",
+   "uuid": "0f6a68e6-a217-4f0e-8a7e-3f292c84a230"
+  },
+  {
+   "slug": "tooltips",
+   "title": "Tooltips",
+   "sections": 4,
+   "chars": 11448,
+   "updated": "2026-12-03T23:02:31.347Z",
+   "uuid": "cb07b841-eae0-4959-bbab-25b1971714ca"
+  },
+  {
+   "slug": "carousel",
+   "title": "Carousel",
+   "sections": 4,
+   "chars": 23024,
+   "updated": "2026-11-23T18:47:55.647Z",
+   "uuid": "b0726223-2639-4157-84ae-cb84c07ee2e5"
+  },
+  {
+   "slug": "inputs",
+   "title": "Inputs",
+   "sections": 1,
+   "chars": 10694,
+   "updated": "2026-12-01T23:44:55.577Z",
+   "uuid": "e82cd926-292d-409b-892a-1553f01be9a8"
+  },
+  {
+   "slug": "content-design",
+   "title": "Content design",
+   "sections": 1,
+   "chars": 168,
+   "updated": "2025-09-26T15:14:15.003Z",
+   "uuid": "56fc5b91-a38e-49a5-9c6c-e9a1d88de2a8"
+  },
+  {
+   "slug": "content-overview",
+   "title": "Content design",
+   "sections": 1,
+   "chars": 636,
+   "updated": "2026-07-17T05:27:26.453Z",
+   "uuid": "e34bf326-f486-4b48-8b76-db3b0ce8a7a7"
+  },
+  {
+   "slug": "style-guide",
+   "title": "Style guide",
+   "sections": 3,
+   "chars": 14056,
+   "updated": "2026-08-04T07:53:19.197Z",
+   "uuid": "09101f02-d770-422e-ad62-1031f867c1aa"
+  },
+  {
+   "slug": "alt-text",
+   "title": "Alt text",
+   "sections": 1,
+   "chars": 10666,
+   "updated": "2026-07-17T04:53:47.324Z",
+   "uuid": "5a576ba1-d2c8-4708-a167-2a10d0260f72"
+  },
+  {
+   "slug": "color",
+   "title": "Color system",
+   "sections": 2,
+   "chars": 19568,
+   "updated": "2026-11-23T18:47:49.730Z",
+   "uuid": "89e1e9ce-0d9c-4391-9182-818434527cda"
+  },
+  {
+   "slug": "new-color-section",
+   "title": "Color",
+   "sections": 1,
+   "chars": 215,
+   "updated": "2026-11-23T18:47:58.038Z",
+   "uuid": "66b49a5c-7773-49f5-b432-5559e9a896e4"
+  },
+  {
+   "slug": "color-roles",
+   "title": "Color roles",
+   "sections": 1,
+   "chars": 17677,
+   "updated": "2026-07-27T13:48:22.900Z",
+   "uuid": "ced25aa3-a367-44c6-a47e-439bc9e59d68"
+  },
+  {
+   "slug": "choosing-a-scheme",
+   "title": "Choosing a scheme",
+   "sections": 1,
+   "chars": 3472,
+   "updated": "2026-07-17T04:58:33.154Z",
+   "uuid": "a4aa0cf5-4017-4dea-ae51-edb8e950bd2c"
+  },
+  {
+   "slug": "static",
+   "title": "Static color schemes",
+   "sections": 2,
+   "chars": 8274,
+   "updated": "2026-12-03T21:59:07.420Z",
+   "uuid": "247d635f-924c-4e83-8383-94965fe769e2"
+  },
+  {
+   "slug": "dynamic",
+   "title": "Dynamic color schemes",
+   "sections": 3,
+   "chars": 9238,
+   "updated": "2026-12-08T13:06:26.346Z",
+   "uuid": "03571013-d450-49cc-8300-4c7ee70bb4ca"
+  },
+  {
+   "slug": "advanced",
+   "title": "Advanced customizations",
+   "sections": 4,
+   "chars": 18866,
+   "updated": "2026-12-02T18:24:55.037Z",
+   "uuid": "eee5a035-c309-4c67-afb5-6b4c6dd8ec4e"
+  },
+  {
+   "slug": "color-resources",
+   "title": "Color resources",
+   "sections": 1,
+   "chars": 1140,
+   "updated": "2026-07-17T04:58:29.062Z",
+   "uuid": "e5cd1701-c004-498e-a4ec-620446227c51"
+  },
+  {
+   "slug": "color-schemes",
+   "title": "Color schemes",
+   "sections": 1,
+   "chars": 219,
+   "updated": "2025-09-26T15:14:21.234Z",
+   "uuid": "f6e1fab6-bb32-41fc-8a9b-8b7c0a92f7c4"
+  },
+  {
+   "slug": "global-writing",
+   "title": "Global writing",
+   "sections": 2,
+   "chars": 5931,
+   "updated": "2026-07-17T05:07:22.750Z",
+   "uuid": "33c706d8-c9b9-4190-a403-d028a56da5cb"
+  },
+  {
+   "slug": "overview",
+   "title": "Overview",
+   "sections": 2,
+   "chars": 5148,
+   "updated": "2026-07-17T05:27:26.725Z",
+   "uuid": "4101047f-0a57-42f9-b537-2f1dcd7d1fa7"
+  },
+  {
+   "slug": "designing",
+   "title": "Designing",
+   "sections": 5,
+   "chars": 21509,
+   "updated": "2026-07-17T05:01:47.617Z",
+   "uuid": "d352451b-8348-4816-abac-4d7983f72f88"
+  },
+  {
+   "slug": "writing-and-text",
+   "title": "Writing and text",
+   "sections": 3,
+   "chars": 10751,
+   "updated": "2026-07-17T05:36:35.129Z",
+   "uuid": "672aa1bf-2faf-4bf9-b0b5-7a9d782da071"
+  },
+  {
+   "slug": "building-for-all",
+   "title": "Building for all",
+   "sections": 2,
+   "chars": 3172,
+   "updated": "2026-07-17T04:57:38.755Z",
+   "uuid": "3b4b956e-da36-419d-bf59-c1c0455601af"
+  },
+  {
+   "slug": "adaptive-design1",
+   "title": "Adaptive design",
+   "sections": 1,
+   "chars": 4554,
+   "updated": "2026-01-14T20:19:47.571Z",
+   "uuid": "40580f31-19a8-47c6-b047-fad1f178aac4"
+  },
+  {
+   "slug": "notifications",
+   "title": "Notifications",
+   "sections": 1,
+   "chars": 8427,
+   "updated": "2026-07-17T05:27:27.225Z",
+   "uuid": "844999f2-e85f-4f25-bca4-6fb422a3853d"
+  },
+  {
+   "slug": "toolbars",
+   "title": "Toolbars",
+   "sections": 5,
+   "chars": 29633,
+   "updated": "2026-07-28T08:14:45.120Z",
+   "uuid": "4dc1681d-978a-4927-9ffa-8e2bd3796f64"
+  },
+  {
+   "slug": "fab-menu",
+   "title": "FAB menu",
+   "sections": 4,
+   "chars": 15034,
+   "updated": "2026-07-17T06:58:41.835Z",
+   "uuid": "f00af5db-3477-49da-bae5-44b90b3dd7ba"
+  },
+  {
+   "slug": "split-buttons",
+   "title": "Split buttons",
+   "sections": 4,
+   "chars": 10916,
+   "updated": "2026-09-08T09:29:46.314Z",
+   "uuid": "1341051a-3131-40d4-abbf-69e37b307651"
+  },
+  {
+   "slug": "button-groups",
+   "title": "Button groups",
+   "sections": 4,
+   "chars": 15987,
+   "updated": "2026-09-16T18:25:16.117Z",
+   "uuid": "93a2bf4e-18ac-49a4-8560-8d2a7dffc678"
+  },
+  {
+   "slug": "loading-indicator",
+   "title": "Loading indicator",
+   "sections": 4,
+   "chars": 11478,
+   "updated": "2026-07-29T13:35:08.589Z",
+   "uuid": "eb6cf431-55ab-4d41-b3c5-cf4da1bae66f"
+  },
+  {
+   "slug": "usability",
+   "title": "Usability",
+   "sections": 2,
+   "chars": 18192,
+   "updated": "2026-07-17T05:36:34.121Z",
+   "uuid": "a6c4f773-9a84-4c74-aeed-7c915916827d"
+  },
+  {
+   "slug": "m3-expressive-motion-theming",
+   "title": "Adding Motion Physics with Jetpack Compose",
+   "sections": 1,
+   "chars": 10314,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "db985439-a4b8-4b9e-bb86-6fb113b99d92"
+  },
+  {
+   "slug": "material-design",
+   "title": "Material Design",
+   "sections": 1,
+   "chars": 2985,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "a513b32c-174e-4b85-8553-60701c021797"
+  },
+  {
+   "slug": "develop",
+   "title": "Develop",
+   "sections": 1,
+   "chars": 1558,
+   "updated": "2026-11-18T16:11:06.729Z",
+   "uuid": "c3d29ede-a66a-427b-8efc-afe353e8d513"
+  },
+  {
+   "slug": "mdc-android",
+   "title": "Android Views (MDC-Android)",
+   "sections": 1,
+   "chars": 1703,
+   "updated": "2026-08-04T11:11:59.907Z",
+   "uuid": "dc7f3bb6-9507-43d3-b8f8-7c68888fc7fa"
+  },
+  {
+   "slug": "jetpack-compose",
+   "title": "Jetpack Compose",
+   "sections": 1,
+   "chars": 2716,
+   "updated": "2026-11-18T16:11:06.898Z",
+   "uuid": "dfec5d08-385a-4b2d-ad23-e44cc3410cef"
+  },
+  {
+   "slug": "flutter",
+   "title": "Flutter",
+   "sections": 1,
+   "chars": 1664,
+   "updated": "2026-07-17T05:06:20.633Z",
+   "uuid": "d1fb318b-1f4a-43bf-b3b5-35543257b935"
+  },
+  {
+   "slug": "web",
+   "title": "Web",
+   "sections": 1,
+   "chars": 1146,
+   "updated": "2026-07-17T05:36:33.730Z",
+   "uuid": "510dbdc8-6dae-4e5e-8d5f-dd93176cc7dd"
+  },
+  {
+   "slug": "foundations",
+   "title": "Foundations",
+   "sections": 1,
+   "chars": 1201,
+   "updated": "2026-07-17T05:06:20.337Z",
+   "uuid": "4b25a580-a734-4c2c-9f51-90c7431d2a66"
+  },
+  {
+   "slug": "styles",
+   "title": "Styles",
+   "sections": 1,
+   "chars": 955,
+   "updated": "2026-07-17T05:32:35.561Z",
+   "uuid": "fb17261d-e51b-4919-951b-1ac53484b19e"
+  },
+  {
+   "slug": "scroll-fields",
+   "title": "Scroll fields",
+   "sections": 4,
+   "chars": 10004,
+   "updated": "2026-11-17T22:33:51.821Z",
+   "uuid": "1624d6a1-96ea-437d-b846-dc6f00ebb49c"
+  },
+  {
+   "slug": "building-with-material-3-expressive",
+   "title": "Start building with Material 3 Expressive",
+   "sections": 1,
+   "chars": 9925,
+   "updated": "2026-07-16T07:47:43.807Z",
+   "uuid": "dd671163-5c9d-42c2-9737-048c191ed507"
+  },
+  {
+   "slug": "material-is-compose-first",
+   "title": "Material Android is Compose-first",
+   "sections": 1,
+   "chars": 4878,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "52808ced-97c2-4719-a022-baf4d5a60509"
+  },
+  {
+   "slug": "devices",
+   "title": "Devices",
+   "sections": 1,
+   "chars": 103,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "0ed46d94-3dfd-47d8-a289-491de44b43e0"
+  },
+  {
+   "slug": "watches",
+   "title": "Design for watches",
+   "sections": 4,
+   "chars": 16167,
+   "updated": "2026-07-17T05:36:36.316Z",
+   "uuid": "ece8884d-3ef7-4f41-af54-9a402b3bd527"
+  },
+  {
+   "slug": "xr",
+   "title": "XR",
+   "sections": 1,
+   "chars": 93,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "ec22d11b-cd40-478a-ae71-5ad956d97f4c"
+  },
+  {
+   "slug": "xr-components",
+   "title": "XR components",
+   "sections": 6,
+   "chars": 27466,
+   "updated": "2026-07-17T07:32:25.430Z",
+   "uuid": "eef0dedf-83d1-41d0-a4b0-7072b620e5ac"
+  },
+  {
+   "slug": "xr-design",
+   "title": "Design for immersive XR",
+   "sections": 4,
+   "chars": 15136,
+   "updated": "2026-07-17T07:32:25.090Z",
+   "uuid": "95a7d4f6-3a81-47b3-9e99-083b5daf66be"
+  },
+  {
+   "slug": "scaffold",
+   "title": "Scaffold",
+   "sections": 4,
+   "chars": 16032,
+   "updated": "2026-07-17T05:27:27.930Z",
+   "uuid": "7490d3ef-a222-47be-870a-3050bfcc5c59"
+  },
+  {
+   "slug": "bidirectionality-rtl",
+   "title": "Bidirectionality &amp; RTL",
+   "sections": 1,
+   "chars": 8734,
+   "updated": "2026-08-05T08:56:11.377Z",
+   "uuid": "35f8449d-9b29-4224-95ac-65a0708c8722"
+  },
+  {
+   "slug": "grids-spacing",
+   "title": "Grids &amp; spacing",
+   "sections": 4,
+   "chars": 17343,
+   "updated": "2026-07-17T05:07:21.447Z",
+   "uuid": "b375cd8c-5506-4ce1-8caa-9cc23eb2d996"
+  },
+  {
+   "slug": "spacing",
+   "title": "Spacing",
+   "sections": 3,
+   "chars": 10228,
+   "updated": "2026-07-17T05:30:24.800Z",
+   "uuid": "36e81931-9b87-406f-9ec5-c0cc049564d8"
+  },
+  {
+   "slug": "whats-new-at-io2026",
+   "title": "What’s new at Google I/O 2026",
+   "sections": 1,
+   "chars": 3878,
+   "updated": "2026-07-08T11:13:50.193Z",
+   "uuid": "b7e5c2b2-d343-45e6-8516-ca0ddf93c743"
+  },
+  {
+   "slug": "blog",
+   "title": "Material Design Blog",
+   "sections": 1,
+   "chars": 16418,
+   "updated": "2026-11-18T15:37:09.276Z",
+   "uuid": "3d61a289-baf3-444d-8ed7-f2ad681ea9a5"
+  },
+  {
+   "slug": "enhance-your-component-designs-with-parametric-prototyping",
+   "title": "Enhance your component designs with parametric prototyping",
+   "sections": 1,
+   "chars": 4626,
+   "updated": "2026-11-16T05:44:44.967Z",
+   "uuid": "3f65dd8a-6971-4060-87c2-7f8edce64317"
+  },
+  {
+   "slug": "poc-page-for-developers-only",
+   "title": "POC page",
+   "sections": 1,
+   "chars": 6701,
+   "updated": "2026-12-07T05:35:53.196Z",
+   "uuid": "6cba215e-4b69-416c-b3b7-1faeed7c99a1"
+  },
+  {
+   "slug": "desktop",
+   "title": "Design for desktop",
+   "sections": 4,
+   "chars": 14617,
+   "updated": "2026-11-16T07:30:09.666Z",
+   "uuid": "26e4a646-c6c2-4d82-9be7-6bff035b0006"
+  },
+  {
+   "slug": "compose-material-3-is-stable",
+   "title": "Compose Material 3 1.5.0 is stable",
+   "sections": 1,
+   "chars": 4079,
+   "updated": "2026-11-18T20:00:54.575Z",
+   "uuid": "f22e4e25-3683-482a-8b35-b0a064a3ffe5"
+  },
+  {
+   "slug": "components",
+   "title": "Components",
+   "sections": 1,
+   "chars": 4711,
+   "updated": "2026-11-17T00:48:39.995Z",
+   "uuid": "763ccaaf-ec58-403b-b025-a10cd080fd97"
+  }
+ ]
+}

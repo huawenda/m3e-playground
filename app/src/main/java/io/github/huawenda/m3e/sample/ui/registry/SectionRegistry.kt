@@ -3,6 +3,7 @@ package io.github.huawenda.m3e.sample.ui.registry
 import androidx.compose.runtime.Composable
 import io.github.huawenda.m3e.sample.ui.sections.ButtonsCards
 import io.github.huawenda.m3e.sample.ui.sections.CoreShowcaseCards
+import io.github.huawenda.m3e.sample.ui.sections.DoDontCards
 import io.github.huawenda.m3e.sample.ui.sections.InputCards
 import io.github.huawenda.m3e.sample.ui.sections.ListsCards
 import io.github.huawenda.m3e.sample.ui.sections.NavigationCards
@@ -36,6 +37,12 @@ val sections: List<SectionSpec> = listOf(
         title = "Core showcase",
         note = "M3E 的四张招牌：按钮组、分离按钮、形状刻度、多形状加载",
         content = { CoreShowcaseCards() },
+    ),
+    SectionSpec(
+        key = "do-dont",
+        title = "Do / Don't",
+        note = "正确写法与常见错法并列；错法都能编译通过，只能靠规则拦",
+        content = { DoDontCards() },
     ),
     SectionSpec(
         key = "buttons",
