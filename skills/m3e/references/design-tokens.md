@@ -467,19 +467,23 @@ surface layers. Prefer surface container roles for layering; reserve elevation f
 
 ## 6. Window Size Classes
 
-For adaptive layouts across phone/tablet/foldable:
+For adaptive layouts across phone/tablet/foldable. This is the short form; **pane rules, margins and
+the large / extra-large tiers are in `recipes/layout.md`** (§1 Breakpoints).
 
 | Width Size Class | dp Range | Typical Navigation |
 |-----------------|----------|-------------------|
-| Compact | 0–599dp | `NavigationBar` |
-| Medium | 600–839dp | `NavigationRail` |
-| Expanded | 840dp+ | `WideNavigationRail` / `NavigationDrawer` |
+| Compact | 0–599dp | `ShortNavigationBar` |
+| Medium | 600–839dp | `NavigationRail` / `WideNavigationRail` |
+| Expanded | 840–1199dp | `WideNavigationRail` |
+| Large | 1200–1599dp | expanded `WideNavigationRail` |
+| Extra-large | 1600dp+ | expanded `WideNavigationRail` |
 
 ```kotlin
-val windowSizeClass = calculateWindowSizeClass(activity)
-when (windowSizeClass.widthSizeClass) {
-    WindowWidthSizeClass.Compact -> { /* NavigationBar */ }
-    WindowWidthSizeClass.Medium -> { /* NavigationRail */ }
-    WindowWidthSizeClass.Expanded -> { /* WideNavigationRail */ }
+// 1.3.0+ 推荐：窗口信息来自 adaptive，包含折叠屏铰链
+val windowSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass
+when (windowSizeClass.windowWidthSizeClass) {
+    WindowWidthSizeClass.COMPACT -> { /* ShortNavigationBar */ }
+    WindowWidthSizeClass.MEDIUM -> { /* NavigationRail */ }
+    else -> { /* EXPANDED 及以上：WideNavigationRail */ }
 }
 ```

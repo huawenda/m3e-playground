@@ -11,7 +11,7 @@
 
 | 顺序 | 查什么 | 位置 | 什么时候用 |
 |---|---|---|---|
-| 1 | 组件是否还推荐、尺寸多少 | `.workbuddy/skills/m3e/references/components-catalog.md` | 每次选组件前 |
+| 1 | 组件是否还推荐、尺寸多少 | `skills/m3e/references/components-catalog.md` | 每次选组件前 |
 | 2 | 该组件的完整实现规格 | `references/recipes/<组件>.md` | 写具体组件时 |
 | 3 | API 签名与坑 | `references/m3e-api-signatures.md` | 编译报错、参数不确定时 |
 | 4 | 主题 / 颜色 / 高程规则 | `references/design-tokens.md` | 涉及颜色、surfaceTint、高程时 |
@@ -68,6 +68,6 @@
 |---|---|
 | 官方文档 | `docs/official/latest/`（108 页，滚动更新；基线见 `docs/official/2026-12-08_15-50-10/index.json`） |
 | material3 | 1.5.0 stable |
-| skill 核对记录 | `.workbuddy/skills/m3e/references/AUDIT-2026-12-08.md` |
+| skill 核对记录 | `skills/m3e/references/AUDIT-2026-12-08.md` |
 
 规则与官方冲突时，**以 `docs/official/` 的原文为准**，并回头修正 skill。

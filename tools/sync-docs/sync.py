@@ -240,7 +240,7 @@ def main():
             diff += ['## 内容更新', '', '| 页面 | 旧 | 新 |', '|---|---|---|']
             diff += ['| `%s` | %s | %s |' % (s, (o or '')[:10], (n or '')[:10]) for s, o, n in changed]
             diff += ['']
-        diff += ['> 只需复核「内容更新」的页面：把相关段落与 `.workbuddy/skills/m3e/references/` 对照，',
+        diff += ['> 只需复核「内容更新」的页面：把相关段落与 `skills/m3e/references/` 对照，',
                  '> 有冲突时以本快照原文为准并修正 skill。']
     else:
         diff += ['首次快照，无对比基准。']

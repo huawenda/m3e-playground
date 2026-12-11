@@ -6,32 +6,37 @@
 
 ## 1. 窗口尺寸类与断点
 
-| 尺寸类 | 宽度 | 典型布局 |
-| --- | --- | --- |
-| compact | **< 600dp** | 单栏；底部导航（`ShortNavigationBar`）；全宽输入框 |
-| medium | **600 – 839dp** | 导航轨；列表-详情双栏（canonical） |
-| expanded | **840 – 1199dp** | 常驻导航轨（`WideNavigationRail`）；双栏 |
-| large | **1200 – 1599dp** | 三栏；支持面板 |
-| extra-large | **≥ 1600dp** | 多面板，内容居中限宽 |
+> 速查表。完整规格（pane 规则、间距 token、canonical 决策树）见 `recipes/layout.md`，冲突时以该文件为准。
+
+| 尺寸类 | 宽度 | pane | 典型布局 |
+| --- | --- | --- | --- |
+| compact | **< 600dp** | 1 | 单栏；底部导航（`ShortNavigationBar`）；边距 16dp |
+| medium | **600 – 839dp** | 1（推荐） | 导航轨；双栏仅限低密度内容；边距 24dp |
+| expanded | **840 – 1199dp** | 2（可 1） | 常驻导航轨（`WideNavigationRail`）；双栏 |
+| large | **1200 – 1599dp** | 2（可 1） | 双栏；固定栏默认 412dp |
+| extra-large | **≥ 1600dp** | 2（可 1 或 3） | 双栏 + side sheet；只有这一档允许三栏 |
 
 Compose 侧判断：
 
 ```kotlin
-val widthSizeClass = currentWindowAdaptiveInfo().windowSizeClass.windowWidthSizeClass
+val widthSizeClass = currentWindowAdaptiveInfoV2().windowSizeClass.windowWidthSizeClass
 when (widthSizeClass) {
-    WindowWidthSizeClass.COMPACT -> { /* 底部导航 */ }
-    WindowWidthSizeClass.MEDIUM -> { /* 导航轨 */ }
-    else -> { /* 展开轨 + 双栏 */ }
+    WindowWidthSizeClass.COMPACT -> { /* 1 pane + bar */ }
+    WindowWidthSizeClass.MEDIUM -> { /* 1 pane + rail */ }
+    else -> { /* 2 pane + rail */ }
 }
 ```
 
-`currentWindowAdaptiveInfo()` 来自 `material3-adaptive` 或 `material3-window-size-class`。
+`currentWindowAdaptiveInfoV2()` 来自 `androidx.compose.material3.adaptive:adaptive`；旧写法
+`currentWindowAdaptiveInfo()` / `calculateWindowSizeClass(activity)` 仍可用，但不要用
+`LocalConfiguration.screenWidthDp` 自己算断点（多窗口、折叠屏下与窗口宽度不一致）。
 
 **断点相关的硬性提醒**（来自各组件页）：
 
-- compact 下**不要**用底部栏以外的复杂导航；expanded 下**不要**用底部栏。
+- compact 用底部导航或 modal 展开轨；**expanded 及以上不要用底部栏**，换 rail。
+- medium 若开双栏，导航用底部 bar（rail 会挤占本就紧张的内容宽度）。
 - medium / expanded 下输入框**不要横跨全宽**，要用弹性边距或容器约束。
-- 大屏上不要让卡片/列表拉成一条超长的横条。
+- 大屏上不要让卡片/列表拉成一条超长的横条；正文行宽保持 40–60 字符。
 
 ## 2. RTL（双向布局）
 

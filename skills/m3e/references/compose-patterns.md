@@ -133,7 +133,7 @@ fun AppScaffold(selected: Int, onSelect: (Int) -> Unit, content: @Composable () 
 | --- | --- | --- |
 | `< 600dp` | `ShortNavigationBar` 或 `NavigationBar` | 3–5 |
 | `600–839dp` | `NavigationRail` | 3–7 |
-| `≥ 840dp` | `WideNavigationRail` / `ModalWideNavigationRail` / `PermanentNavigationDrawer` | 不限 |
+| `≥ 840dp` | `WideNavigationRail` / `ModalWideNavigationRail`（drawer 已停推） | 不限 |
 
 用 `currentWindowAdaptiveInfoV2().windowSizeClass.windowWidthSizeClass` 判断，
 不要用 `LocalConfiguration.screenWidthDp` 自己算断点。

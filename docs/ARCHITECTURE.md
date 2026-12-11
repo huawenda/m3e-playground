@@ -51,7 +51,7 @@
 | 10 | 无动态取色（`dynamicLightColorScheme`） | 加一个开关对比 `expressiveLightColorScheme()` 与 dynamic |
 | 11 | 无 lint / ktlint / detekt | 至少开 `lint { warningsAsErrors = false; abortOnError = true }` |
 | 12 | 依赖靠传递解析 | 显式声明 Compose 版本或引入 BOM，避免升级时版本错配 |
-| 13 | 未忽略 `.workbuddy/cache` 类临时物 | 当前 `.gitignore` 只忽略构建产物；skill 副本要提交，其余 `.workbuddy` 内容需甄别 |
+| 13 | ~~未忽略 `.workbuddy/cache` 类临时物~~ **已解决** | skill 已迁到 `skills/m3e/`，仓库里不再有 agent 私有目录 | — |
 
 ## 3. 演进进度
 
@@ -79,9 +79,10 @@
 
 ## 4. 与 skill 的关系
 
-`.workbuddy/skills/m3e/` 是项目内置的技能副本（1.4 MB / 61 个文件），与用户级
-`~/.workbuddy/skills/m3e` 相互独立，**不会自动同步**。约定：
+`skills/m3e/` 是本项目自带的技能（1.4 MB / 61 个文件），随仓库提交，**不依赖任何 agent 的私有目录**；
+根目录 `AGENTS.md` 是各 agent 的统一入口。约定：
 
-- 本项目内的改动以项目副本为准；
-- 上游（用户级）有更新时，手动 `cp -rL` 覆盖并提交，diff 里能看到具体变化；
-- skill 的事实基准是官方快照 `2026-12-08_15-50-10`，核对记录见 `references/AUDIT-2026-12-08.md`。
+- 本项目内的改动直接改 `skills/m3e/`，没有第二份副本需要同步；
+- 拿到上游新版本时整体覆盖后提交，diff 里能看到具体变化；
+- skill 的事实基准是官方快照 `2026-12-08_15-50-10`，核对记录见
+  `skills/m3e/references/AUDIT-2026-12-08.md`。

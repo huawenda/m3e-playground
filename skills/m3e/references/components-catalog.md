@@ -371,6 +371,9 @@ Params: `topBar`, `bottomBar`, `floatingActionButton`, `floatingActionButtonPosi
 | Medium | 600–839dp | NavigationRail / WideNavigationRail |
 | Expanded | 840dp+ | WideNavigationRail / PermanentNavigationDrawer |
 
+> ⚠️ 2026-05 起官方改为 5 档（compact / medium / expanded / large / extra-large），且 drawer 已停推。
+> 上表的 `PermanentNavigationDrawer` 只适用于维护旧代码；新布局按 `recipes/layout.md` §1 选导航。
+
 ---
 
 ## Icons & Text

@@ -16,5 +16,5 @@
 | `motion-easing-and-duration` | 2026-11-30 | 2026-12-09 |
 | `search` | 2026-11-23 | 2026-12-10 |
 
-> 只需复核「内容更新」的页面：把相关段落与 `.workbuddy/skills/m3e/references/` 对照，
+> 只需复核「内容更新」的页面：把相关段落与 `skills/m3e/references/` 对照，
 > 有冲突时以本快照原文为准并修正 skill。

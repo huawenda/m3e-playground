@@ -149,9 +149,10 @@ Follow these steps when building or modifying Material UI:
    (source-verified). Stable-line full snapshot: grep `references/compose-api-full.md`
    (e.g. `### ComponentName`, `fun lightColorScheme`).
 8. **Look up design intent** — `references/recipes/` carries the distilled official guidance for
-   each component family (when to use which variant, Do/Don't, accessibility). Cross-component rules
-   (breakpoints, RTL, interaction) live in `references/recipes/foundations.md`. The raw site mirror
-   was folded into these files and removed.
+   each component family (when to use which variant, Do/Don't, accessibility). Layout/adaptive rules
+   (scaffold, breakpoints, panes, spacing, canonical layouts) live in `references/recipes/layout.md`;
+   RTL, interaction and a11y baselines live in `references/recipes/foundations.md`. The raw site
+   mirror was folded into these files and removed.
 
 ### Standard theme scaffold
 

@@ -10,7 +10,7 @@
 
 | 资产 | 职责 | 位置 |
 |---|---|---|
-| **规则** | 组件选型、尺寸、常见错误，带官方出处与快照日期 | `.workbuddy/skills/m3e/references/` |
+| **规则** | 组件选型、尺寸、常见错误，带官方出处与快照日期 | `skills/m3e/references/` |
 | **事实** | 官网正文离线快照，可全文检索、可 diff | `docs/official/latest/md/` |
 | **参照实现** | 每个组件一段可运行代码，正确写法与反例并列 | `app/src/main/java/.../ui/sections/` |
 
@@ -23,7 +23,7 @@
 人看的话，最短路径是：
 
 1. `app/` 里找同名 section，看它怎么写的
-2. 不确定尺寸/是否停推 → `.workbuddy/skills/m3e/references/components-catalog.md`
+2. 不确定尺寸/是否停推 → `skills/m3e/references/components-catalog.md`
 3. 不确定 API 签名 → `references/m3e-api-signatures.md`
 4. 官方原文 → `docs/official/latest/md/<slug>.md`
 
@@ -38,7 +38,8 @@
 │   ├── ARCHITECTURE.md 架构与演进记录
 │   └── official/      官网正文快照（md 可检索，json 不入库）
 ├── tools/sync-docs/   官方文档同步脚本：拉最新快照 + 输出 diff
-└── .workbuddy/skills/m3e/   规则本体（skill 副本）
+├── skills/m3e/       规则本体（独立技能目录，不依赖任何 agent 私有目录）
+└── AGENTS.md          给任意 agent 的入口（真源路径 + 必读顺序）
 ```
 
 依赖方向：`app → m3e-components → m3e-core`。

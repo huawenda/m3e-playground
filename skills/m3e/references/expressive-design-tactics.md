@@ -136,16 +136,21 @@ to make completing tasks easier.
 
 ### Principles
 - Adapt content to **foldable and large screens** through custom tweaks or canonical layouts
-- Use **adaptive navigation**: NavigationBar (compact) → NavigationRail/WideNavigationRail
-  (medium) → NavigationDrawer (expanded)
+- Use **adaptive navigation**: `ShortNavigationBar` (compact) → `NavigationRail` / `WideNavigationRail`
+  (medium) → expanded `WideNavigationRail` (expanded and up). Drawer is retired — do not navigate large
+  screens with it.
 - Components should **reorganize, not just stretch**, on larger screens
 
 ### Window Size Class Mapping
 | Width | dp Range | Navigation Component |
 |-------|----------|---------------------|
-| Compact | 0–599dp | `NavigationBar` |
+| Compact | 0–599dp | `ShortNavigationBar` |
 | Medium | 600–839dp | `NavigationRail` / `WideNavigationRail` [M3E] |
-| Expanded | 840dp+ | `WideNavigationRail` [M3E] / `PermanentNavigationDrawer` |
+| Expanded | 840–1199dp | `WideNavigationRail` [M3E] |
+| Large | 1200–1599dp | expanded `WideNavigationRail` |
+| Extra-large | 1600dp+ | expanded `WideNavigationRail` |
+
+> Full pane / margin / canonical-layout rules: `recipes/layout.md`.
 
 ### IO 2026 Update: Expressive Layout System
 - New **spacing system** on an 8dp scale for programmatic adaptation
